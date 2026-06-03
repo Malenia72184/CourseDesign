@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant U as 用户
+    participant API as ReviewController
+    participant DB as Reviews 表
+    participant TR as trg_Reviews_UpdateRating
+    participant C as Courses 表
+
+    U->>API: POST /api/reviews (评分=5)
+    API->>DB: INSERT / UPDATE Reviews
+    DB-->>TR: AFTER 触发
+    TR->>C: 重算 AVG(Score) -> Rating, COUNT -> ReviewCount
+    C-->>U: 课程详情显示最新综合评分

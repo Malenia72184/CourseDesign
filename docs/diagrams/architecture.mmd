@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph Client["前端 React + Vite + Ant Design"]
+        UI["页面: 登录/主页/课程详情/个人中心/管理后台/报表"]
+        Echarts["ECharts 评分分布 & 统计图"]
+        Axios["Axios 拦截器 JWT / 401 跳转"]
+    end
+
+    subgraph Server["后端 Spring Boot RESTful API"]
+        Ctrl["Controller 层 @Valid 校验"]
+        Svc["Service 层 事务管理"]
+        Sec["Security: JWT 过滤器 + BCrypt"]
+        Repo["Repository: JPA + JdbcTemplate"]
+        Ex["全局异常处理"]
+    end
+
+    subgraph DB["SQL Server CourseReviewDB"]
+        Tables["8 张基本表 + 约束/索引"]
+        Views["3 个视图"]
+        Procs["3 个存储过程"]
+        Trigs["2 个触发器"]
+    end
+
+    UI --> Axios -->|HTTP / JSON| Ctrl
+    Echarts --> Axios
+    Ctrl --> Svc --> Repo -->|JDBC| Tables
+    Repo --> Views
+    Repo --> Procs
+    Sec -.-> Ctrl
+    Svc --> Ex
+    Tables --> Trigs

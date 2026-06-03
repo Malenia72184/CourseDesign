@@ -1,0 +1,65 @@
+erDiagram
+    INSTITUTIONS ||--o{ TEACHERS : "隶属"
+    INSTITUTIONS ||--o{ COURSES : "开设"
+    COURSES ||--o{ COURSETEACHERS : "包含"
+    TEACHERS ||--o{ COURSETEACHERS : "讲授"
+    USERS ||--o{ REVIEWS : "撰写"
+    COURSES ||--o{ REVIEWS : "拥有"
+    USERS ||--o{ FAVORITES : "收藏"
+    COURSES ||--o{ FAVORITES : "被收藏"
+    USERS ||--o{ NOTES : "记录"
+    COURSES ||--o{ NOTES : "关联"
+
+    INSTITUTIONS {
+        int InstID PK
+        nvarchar Name
+        nvarchar Country
+        nvarchar Website
+    }
+    TEACHERS {
+        int TeacherID PK
+        nvarchar Name
+        nvarchar Gender
+        int InstID FK
+        nvarchar ResearchArea
+    }
+    USERS {
+        int UserID PK
+        nvarchar Username
+        nvarchar Password
+        nvarchar Email
+        nvarchar Role
+    }
+    COURSES {
+        int CourseID PK
+        nvarchar Title
+        int InstID FK
+        nvarchar Category
+        nvarchar Difficulty
+        decimal Rating
+        int EnrollmentCount
+    }
+    COURSETEACHERS {
+        int CourseID PK
+        int TeacherID PK
+    }
+    REVIEWS {
+        int ReviewID PK
+        int UserID FK
+        int CourseID FK
+        tinyint Score
+        nvarchar Comment
+    }
+    FAVORITES {
+        int UserID PK
+        int CourseID PK
+        datetime FavoriteTime
+        decimal Progress
+    }
+    NOTES {
+        int NoteID PK
+        int UserID FK
+        int CourseID FK
+        nvarchar Chapter
+        nvarchar Content
+    }
